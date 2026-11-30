@@ -2,7 +2,7 @@
 <html lang="uk"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Perfect Date: Practice</title>
+<title>The Perfect Date</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -54,14 +54,26 @@ h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
 .task{color:var(--muted);margin:0 0 6px;font-size:15px}
 .bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .bank span{background:#f2f6ff;color:var(--blue);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
-.secscore{float:right;font-size:14px;font-weight:600;color:var(--muted)}
+.secscore{margin-left:auto;font-size:14px;font-weight:600;color:var(--muted)}
 .opts{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle;margin:0 4px}
 .opt{font:inherit;font-size:15px;font-weight:500;border:2px solid #dfe3ea;background:#fff;border-radius:10px;padding:3px 12px;cursor:pointer;color:var(--ink)}
 .opt.sel{border-color:var(--blue);background:#eaf0ff}
 .opt.right{border-color:var(--green);background:#effaf4}
 .opt.wrong{border-color:var(--red);background:#fff1f1}
-li.q input.wide{width:min(420px,90%)}
-.scramble{font-style:italic;color:var(--muted)}
+li.q input{width:170px} li.q input.wide{width:min(460px,92%)}
+li.q select{font:inherit;font-size:16px;border:2px solid #dfe3ea;border-radius:10px;padding:4px 8px;margin-left:8px;background:#fff;color:var(--ink)}
+li.q.ok select{border-color:var(--green);background:#effaf4} li.q.bad select{border-color:var(--red);background:#fff1f1}
+li.q input.ok1{border-color:var(--green);background:#effaf4} li.q input.bad1{border-color:var(--red);background:#fff1f1}
+.word{font-weight:600;font-size:18px}
+.explain{background:#f2f6ff;border-left:5px solid var(--blue)}
+.explain h2{margin-bottom:10px}
+.explain p{margin:6px 0;font-size:15.5px;line-height:1.55}
+.explain table{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:15px}
+.explain td,.explain th{border:1px solid #d6def5;padding:7px 10px;text-align:left;vertical-align:top;background:#fff}
+.explain th{background:#e3eaff}
+.explain .ex{color:var(--blue);font-style:italic}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px}
+.tag.ps{background:#e6f6ee;color:var(--green)} .tag.pc{background:#eaf0ff;color:var(--blue)}
 .why{background:#F7F4EE;border:1px solid #E4DCCD;border-left:4px solid var(--ink);border-radius:10px;padding:12px 16px;margin:10px 0 4px;color:var(--ink);font-size:15.5px;line-height:1.6}
 .why-ans{color:var(--green);font-weight:700;margin-bottom:4px}
 .why ul{margin:0;padding-left:18px}.why li{margin:2px 0}.why li::marker{content:'▸  ';color:var(--muted)}
@@ -75,152 +87,70 @@ li.q.bad .fix.empty{color:var(--muted);font-style:italic}
 <div class="wrap">
 <!-- site-nav --><nav class="sitenav"><a href="/a2">← All A2 lessons</a><a href="/">All levels</a></nav><!-- /site-nav -->
 
-<h1>The Perfect Date</h1>
-<p class="sub">English File A2 · Vocabulary: describing people · Grammar: present simple</p>
-
-<div class="card" id="s0"><h2><span class="num">1</span>Appearance <span class="secscore"></span></h2>
-<p class="task">Choose the correct word.</p><ol class="list"></ol></div>
-
-<div class="card" id="s1"><h2><span class="num">2</span>Personality <span class="secscore"></span></h2>
-<p class="task">Complete the sentences with an adjective from the box.</p>
-<div class="bank"></div><ol class="list"></ol></div>
-
-<div class="card" id="s2"><h2><span class="num">3</span>Present simple: + and – <span class="secscore"></span></h2>
-<p class="task">Complete the sentences with the verb in brackets in the present simple.</p><ol class="list"></ol></div>
-
-<div class="card" id="s3"><h2><span class="num">4</span>Present simple: questions <span class="secscore"></span></h2>
-<p class="task">You're on a first date. Put the words in the correct order to make questions.</p><ol class="list"></ol></div>
-
+<h1>The Perfect Date</h1><p class="sub">English File A2 · Vocabulary: describing people · Grammar: present simple</p>
+<div id="secs"></div>
 <div class="card"><div class="btns"><button class="primary" id="check">Перевірити</button></div></div>
-<div class="card" id="result">
-  <div>Твій результат</div><div id="score"></div>
-  <div class="shot">📸 Зроби скріншот і надішли вчительці.</div>
-  <div class="btns" style="justify-content:center;margin-top:14px"><button class="ghost" id="again">Спробувати ще раз</button></div>
-</div>
-</div>
-<script>
-const S=[
- {type:'choice',items:[
-  ["He doesn't have any hair. He's",["bald","short","thin"],0,"."],
-  ["Her hair isn't straight. It's",["blonde","curly","long"],1,"."],
-  ["He's 1.95 m. He's very",["short","overweight","tall"],2,"."],
-  ["He has hair on his chin. He has a",["beard","moustache","slim"],0,"."],
-  ["She isn't tall and she isn't short. She's",["slim","medium height","bald"],1,"."],
-  ["He weighs 115 kg. He's a bit",["overweight","thin","slim"],0,"."],
-  ["Her hair is very light, almost yellow. She has",["dark","curly","blonde"],2,"hair."],
-  ["She's thin in an attractive way. She's",["slim","overweight","bald"],0,"."],
-  ["My dad has hair above his mouth, but not on his chin. He has a",["beard","moustache","curly"],1,"."],
-  ["Her hair has no curls at all. It's",["curly","bald","straight"],2,"."],
- ]},
- {type:'text',bank:["hard-working","mean","quiet","serious","extrovert","kind","talkative","funny","generous","clever"],items:[
-  ["Clint isn't lazy. He's very","",".",["hard-working","hardworking","hard working"]],
-  ["My brother never buys anyone a coffee. He's","",".",["mean"]],
-  ["She doesn't talk much. She's very","",".",["quiet"]],
-  ["He never laughs or tells jokes. He's very","",".",["serious"]],
-  ["He isn't shy at all. He's a real","",".",["extrovert"]],
-  ["She always helps people. She's very","",".",["kind"]],
-  ["He talks all the time! He's very","",".",["talkative"]],
-  ["She always makes me laugh. She's really","",".",["funny"]],
-  ["He often buys presents for his friends. He's very","",".",["generous"]],
-  ["She knows the answer to every question. She's very","",".",["clever","smart"]],
- ]},
- {type:'text',items:[
-  ["Tom","work","in a hospital.",["works"]],
-  ["He","finish","work at 6 p.m.",["finishes"]],
-  ["He","not / have","a girlfriend.",["does not have"]],
-  ["His sister","try","to find him a date online.",["tries"]],
-  ["Tom","watch","films every weekend.",["watches"]],
-  ["He","not / like","loud parties.",["does not like"]],
-  ["His parents","live","in a small village.",["live"]],
-  ["They","not / use","dating apps.",["do not use"]],
-  ["Tom","go","to the gym on Mondays.",["goes"]],
-  ["His sister","study","psychology at university.",["studies"]],
-  ["I","not / think","he's shy.",["do not think"]],
-  ["Tom","have","a dog called Max.",["has"]],
- ]},
- {type:'order',items:[
-  ["do / what / do / you","What do you do?"],
-  ["live / where / you / do","Where do you live?"],
-  ["you / like / do / cooking","Do you like cooking?"],
-  ["have / does / your sister / a boyfriend","Does your sister have a boyfriend?"],
-  ["you / do / free time / your / in / what / do","What do you do in your free time?"],
-  ["music / what kind of / you / listen to / do","What kind of music do you listen to?"],
-  ["your best friend / where / work / does","Where does your best friend work?"],
-  ["often / how / you / do / go out","How often do you go out?"],
- ]},
-];
-const show={"does not have":"doesn't have","does not like":"doesn't like","do not use":"don't use","do not think":"don't think"};
+<div class="card" id="result"><div>Твій результат</div><div id="score"></div>
+<div class="shot">📸 Зроби скріншот і надішли вчительці.</div>
+<div class="btns" style="justify-content:center;margin-top:14px"><button class="ghost" id="again">Спробувати ще раз</button></div></div>
+</div><script>const SECS=[{"type": "explain", "html": "<h2><span class='num'>i</span>Describing people: як описати людину</h2>\n<p><b>Зовнішність:</b> <span class='ex'>He's tall. She has curly hair. He has a beard.</span></p>\n<table><tr><th>Слово / фраза</th><th>Переклад</th><th>Приклад</th></tr>\n<tr><td><b>tall / short</b></td><td>високий / низький</td><td><span class='ex'>He's very tall.</span></td></tr>\n<tr><td><b>medium height</b></td><td>середнього зросту</td><td><span class='ex'>She's medium height.</span></td></tr>\n<tr><td><b>slim / thin</b></td><td>стрункий / худий</td><td><span class='ex'>She's slim.</span></td></tr>\n<tr><td><b>overweight</b></td><td>з зайвою вагою, повний</td><td><span class='ex'>He's a bit overweight.</span></td></tr>\n<tr><td><b>bald</b></td><td>лисий</td><td><span class='ex'>He's bald.</span></td></tr>\n<tr><td><b>straight / curly hair</b></td><td>пряме / кучеряве волосся</td><td><span class='ex'>She has curly hair.</span></td></tr>\n<tr><td><b>dark / blonde hair</b></td><td>темне / світле волосся</td><td><span class='ex'>She has blonde hair.</span></td></tr>\n<tr><td><b>long / short hair</b></td><td>довге / коротке волосся</td><td><span class='ex'>He has short hair.</span></td></tr>\n<tr><td><b>a beard</b></td><td>борода</td><td><span class='ex'>He has a beard.</span></td></tr>\n<tr><td><b>a moustache</b></td><td>вуса</td><td><span class='ex'>My dad has a moustache.</span></td></tr>\n</table>\n<p><b>Характер:</b> <span class='ex'>What's he like? – He's very kind.</span></p>\n<table><tr><th>Слово</th><th>Переклад</th><th>Протилежне</th></tr>\n<tr><td><b>hard-working</b></td><td>працьовитий</td><td>lazy (лінивий)</td></tr>\n<tr><td><b>generous</b></td><td>щедрий</td><td>mean (жадібний)</td></tr>\n<tr><td><b>talkative</b></td><td>балакучий</td><td>quiet (тихий)</td></tr>\n<tr><td><b>extrovert</b></td><td>екстраверт, товариський</td><td>shy (сором'язливий)</td></tr>\n<tr><td><b>funny</b></td><td>смішний, з почуттям гумору</td><td>serious (серйозний)</td></tr>\n<tr><td><b>kind</b></td><td>добрий</td><td>unkind (недобрий)</td></tr>\n<tr><td><b>clever / smart</b></td><td>розумний</td><td>stupid (дурний)</td></tr>\n</table>\n<p><b style='color:#e5484d'>❗ Зовнішність:</b> <span class='ex'>She <s>is</s> curly hair ✗ → She <b>has</b> curly hair ✓</span> &nbsp; <b>has</b> + волосся / борода, <b>is</b> + tall / slim / bald.</p>"}, {"type": "choice", "n": 1, "title": "Appearance", "task": "Choose the correct word.", "items": [{"t": "He doesn't have any hair. He's ___.", "o": ["bald", "short", "thin"], "c": 0}, {"t": "Her hair isn't straight. It's ___.", "o": ["blonde", "curly", "long"], "c": 1}, {"t": "He's 1.95 m. He's very ___.", "o": ["short", "overweight", "tall"], "c": 2}, {"t": "He has hair on his chin. He has a ___.", "o": ["beard", "moustache", "slim"], "c": 0}, {"t": "She isn't tall and she isn't short. She's ___.", "o": ["slim", "medium height", "bald"], "c": 1}, {"t": "He weighs 115 kg. He's a bit ___.", "o": ["overweight", "thin", "slim"], "c": 0}, {"t": "Her hair is very light, almost yellow. She has ___ hair.", "o": ["dark", "curly", "blonde"], "c": 2}, {"t": "She's thin in an attractive way. She's ___.", "o": ["slim", "overweight", "bald"], "c": 0}, {"t": "My dad has hair above his mouth, but not on his chin. He has a ___.", "o": ["beard", "moustache", "curly"], "c": 1}, {"t": "Her hair has no curls at all. It's ___.", "o": ["curly", "bald", "straight"], "c": 2}]}, {"type": "text", "n": 2, "title": "Personality", "task": "Complete the sentences with an adjective from the box.", "bank": ["hard-working", "mean", "quiet", "serious", "extrovert", "kind", "talkative", "funny", "generous", "clever"], "items": [{"t": "Clint isn't lazy. He's very [?].", "a": [["hard-working", "hardworking", "hard working"]]}, {"t": "My brother never buys anyone a coffee. He's [?].", "a": [["mean"]]}, {"t": "She doesn't talk much. She's very [?].", "a": [["quiet"]]}, {"t": "He never laughs or tells jokes. He's very [?].", "a": [["serious"]]}, {"t": "He isn't shy at all. He's a real [?].", "a": [["extrovert"]]}, {"t": "She always helps people. She's very [?].", "a": [["kind"]]}, {"t": "He talks all the time! He's very [?].", "a": [["talkative"]]}, {"t": "She always makes me laugh. She's really [?].", "a": [["funny"]]}, {"t": "He often buys presents for his friends. He's very [?].", "a": [["generous"]]}, {"t": "She knows the answer to every question. She's very [?].", "a": [["clever", "smart"]]}]}, {"type": "explain", "html": "<h2><span class='num'>i</span>Present simple: теперішній простий час</h2>\n<p>Використовуємо для <b>звичок, фактів</b> і того, що буває <b>регулярно</b>: <span class='ex'>Tom works in a hospital. He goes to the gym on Mondays.</span></p>\n<table><tr><th></th><th>I / you / we / they</th><th>he / she / it</th></tr>\n<tr><td><b>+</b></td><td><span class='ex'>I <b>work</b>.</span></td><td><span class='ex'>He <b>works</b>.</span> (+s)</td></tr>\n<tr><td><b>−</b></td><td><span class='ex'>I <b>don't</b> work.</span></td><td><span class='ex'>He <b>doesn't</b> work.</span></td></tr>\n<tr><td><b>?</b></td><td><span class='ex'><b>Do</b> you work?</span></td><td><span class='ex'><b>Does</b> he work?</span></td></tr>\n<tr><td>короткі відповіді</td><td><span class='ex'>Yes, I do. / No, I don't.</span></td><td><span class='ex'>Yes, he does. / No, he doesn't.</span></td></tr></table>\n<h3>Як додати -s (he / she / it)</h3>\n<table><tr><th>Правило</th><th>Приклад</th></tr>\n<tr><td>більшість дієслів: <b>+s</b></td><td><span class='ex'>work → works, live → lives</span></td></tr>\n<tr><td>після -ch, -sh, -s, -x, -o: <b>+es</b></td><td><span class='ex'>watch → watches, finish → finishes, go → goes</span></td></tr>\n<tr><td>приголосна + y: <b>y → ies</b></td><td><span class='ex'>study → studies, try → tries</span></td></tr>\n<tr><td>виняток</td><td><span class='ex'>have → <b>has</b></span></td></tr></table>\n<h3>Питання з питальним словом</h3>\n<p>Питальне слово + <b>do / does</b> + хто? + дієслово: <span class='ex'>Where <b>do</b> you live? What <b>does</b> she do? How often <b>do</b> you go out?</span></p>\n<p><b style='color:#e5484d'>❗ Після doesn't / does — дієслово без -s:</b> <span class='ex'>He doesn't <s>likes</s> ✗ → He doesn't <b>like</b> ✓ &nbsp; Does she <s>works</s>? ✗ → Does she <b>work</b>? ✓</span></p>"}, {"type": "text", "n": 3, "title": "Tom's life", "task": "Complete the sentences with the present simple form of the verb in brackets.", "items": [{"t": "Tom [work] in a hospital.", "a": [["works"]], "why": ["Tom = he → <u>+s</u>: works."]}, {"t": "He [finish] work at 6 p.m.", "a": [["finishes"]], "why": ["he; після -sh → <u>+es</u>: finishes."]}, {"t": "He [not / have] a girlfriend.", "a": [["does not have", "doesn't have"]], "why": ["he → <u>doesn't</u> + have."]}, {"t": "His sister [try] to find him a date online.", "a": [["tries"]], "why": ["His sister = she; приголосна + y → <u>-ies</u>: tries."]}, {"t": "Tom [watch] films every weekend.", "a": [["watches"]], "why": ["he; після -ch → <u>+es</u>: watches."]}, {"t": "He [not / like] loud parties.", "a": [["does not like", "doesn't like"]], "why": ["he → <u>doesn't</u> + like."]}, {"t": "His parents [live] in a small village.", "a": [["live"]], "why": ["His parents = they → без -s: <u>live</u>."]}, {"t": "They [not / use] dating apps.", "a": [["do not use", "don't use"]], "why": ["They → <u>don't</u> + use."]}, {"t": "Tom [go] to the gym on Mondays.", "a": [["goes"]], "why": ["he; після -o → <u>+es</u>: goes."]}, {"t": "His sister [study] psychology at university.", "a": [["studies"]], "why": ["she; приголосна + y → <u>-ies</u>: studies."]}, {"t": "I [not / think] he's shy.", "a": [["do not think", "don't think"]], "why": ["I → <u>don't</u> + think."]}, {"t": "Tom [have] a dog called Max.", "a": [["has"]], "why": ["he; have → <u>has</u>."]}]}, {"type": "order", "n": 4, "title": "Questions for a first date", "task": "Put the words in the correct order to make questions.", "items": [{"t": "do / what / do / you", "a": ["What do you do?"], "why": ["Питання + you → What <u>do</u> you do?"]}, {"t": "live / where / you / do", "a": ["Where do you live?"], "why": ["Where + <u>do</u> you live?"]}, {"t": "you / like / do / cooking", "a": ["Do you like cooking?"], "why": ["<u>Do</u> you like…?"]}, {"t": "have / does / your sister / a boyfriend", "a": ["Does your sister have a boyfriend?"], "why": ["your sister = she → <u>Does</u>…have?"]}, {"t": "you / do / free time / your / in / what / do", "a": ["What do you do in your free time?"], "why": ["What + <u>do</u> you do…?"]}, {"t": "music / what kind of / you / listen to / do", "a": ["What kind of music do you listen to?"], "why": ["What kind of music + <u>do</u> you listen to?"]}, {"t": "your best friend / where / work / does", "a": ["Where does your best friend work?"], "why": ["your best friend = he / she → Where <u>does</u>…work?"]}, {"t": "often / how / you / do / go out", "a": ["How often do you go out?"], "why": ["How often + <u>do</u> you go out?"]}]}];
+const show={"have not":"haven't","has not":"hasn't","was not":"wasn't","were not":"weren't","did not":"didn't","is not":"isn't","are not":"aren't","does not":"doesn't","do not":"don't","am not":"'m not"};
 function norm(s){
   s=' '+s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:]/g,' ')+' ';
-  s=s.replace(/can't/g,'can not').replace(/cannot/g,'can not').replace(/shan't/g,'shall not').replace(/won't/g,'will not').replace(/n't/g,' not').replace(/'s /g,' is ').replace(/'m/g,' am').replace(/'re/g,' are');
+  s=s.replace(/can't/g,'can not').replace(/cannot/g,'can not').replace(/shan't/g,'shall not').replace(/won't/g,'will not').replace(/n't/g,' not').replace(/'s /g,' is ').replace(/'m /g,' am ').replace(/'re /g,' are ').replace(/'ve /g,' have ');
   s=s.replace(/'ll /g,' will ').replace(/'ve /g,' have ').replace(/'m /g,' am ').replace(/'re /g,' are ');
   return s.replace(/\s+/g,' ').trim();
 }
+function normL(s){s=norm(s.replace(/-/g,' ')).replace(/\bper cent\b/g,'percent').replace(/\band\b/g,' ').replace(/^a /,'one ');return s.replace(/\s+/g,' ').trim();}
+const pretty=a=>{for(const k in show)a=a.replace(k,show[k]);return a;};
 const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
-const state=[];
-S.forEach((sec,si)=>{
-  const box=document.querySelector('#s'+si), list=box.querySelector('.list');
-  if(sec.bank){const b=box.querySelector('.bank');sec.bank.slice().sort().forEach(w=>b.append(mk('span','',w)));}
-  state[si]=[];
-  sec.items.forEach((it,i)=>{
-    const li=mk('li','q');
-    if(sec.type==='choice'){
-      li.append(it[0]+' ');
-      const o=mk('span','opts');
-      it[1].forEach((w,k)=>{const b=mk('button','opt',w);b.type='button';b.onclick=()=>{if(li.dataset.done)return;state[si][i]=k;o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};o.append(b);});
-      li.append(o,' '+(it[3]==='.'?'':it[3]));
-    } else if(sec.type==='text'){
-      li.append(it[0]+' ');
-      const inp=mk('input');inp.type='text';inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');li.append(inp);
-      if(it[1]) li.append(' ',mk('span','hint','('+it[1]+')'));
-      li.append(/^[.!?]/.test(it[2])?it[2]:' '+it[2]);
+const wrap=document.getElementById('secs'); const checks=[];
+SECS.forEach((sec,si)=>{
+  const card=mk('div','card'+(sec.type==='explain'?' explain':''));
+  if(sec.type==='explain'){card.innerHTML=sec.html;wrap.append(card);return;}
+  const h=mk('h2');h.append(mk('span','num',String(sec.n)),sec.title);const sc=mk('span','secscore');h.append(sc);card.append(h);
+  card.append(mk('p','task',sec.task));
+  if(sec.bank){const b=mk('div','bank');sec.bank.forEach(w=>b.append(mk('span','',w)));card.append(b);}
+  const ol=mk('ol');card.append(ol);wrap.append(card);
+  const fns=[];
+  sec.items.forEach(it=>{
+    const li=mk('li','q');ol.append(li);const fix=mk('div','fix');const _iw=Array.isArray(it)?(sec.whys||[])[sec.items.indexOf(it)]:it.why;li._why=(_iw&&_iw.length)?_iw:((sec.why&&sec.why.length)?sec.why:null);
+    if(sec.type==='match'){
+      li.append(mk('span','word',it[0]));const s=mk('select');s.append(new Option('— вибери —',''));
+      sec.pool.slice().sort((a,b)=>a.localeCompare(b)).forEach(p=>s.append(new Option(p,p)));li.append(s,fix);
+      fns.push(()=>{const ok=s.value===it[1];s.disabled=true;fix.textContent=ok?'':'✗ Правильно: '+it[1];return [li,ok];});
+      li._reset=()=>{s.value='';s.disabled=false;};
+    } else if(sec.type==='choice'){
+      const parts=it.t.split('___');let pick=-1;li.append(parts[0]);
+      const o=mk('span','opts');it.o.forEach((w,k)=>{const b=mk('button','opt',w);b.type='button';b.onclick=()=>{if(li.dataset.done)return;pick=k;o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};o.append(b);});
+      li.append(o,parts[1]||'',fix);
+      fns.push(()=>{const ok=pick===it.c;o.querySelectorAll('.opt').forEach((b,k)=>{b.classList.remove('sel');if(k===it.c)b.classList.add('right');else if(k===pick)b.classList.add('wrong');});fix.textContent=ok?'':'✗ Правильно: '+it.o[it.c];return [li,ok];});
+      li._reset=()=>{pick=-1;o.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel','right','wrong'));};
+    } else if(sec.type==='order'){
+      li.append(mk('span','hint',it.t),mk('br'));const inp=mk('input','wide');inp.type='text';inp.autocomplete='off';inp.spellcheck=false;li.append(inp,fix);
+      fns.push(()=>{const ok=it.a.some(a=>norm(a)===norm(inp.value));inp.readOnly=true;fix.textContent=ok?'':'✗ Правильно: '+it.a[0];return [li,ok];});
+      li._reset=()=>{inp.value='';inp.readOnly=false;};
     } else {
-      li.append(mk('span','scramble',it[0]),mk('br'));
-      const inp=mk('input','wide');inp.type='text';inp.autocomplete='off';inp.spellcheck=false;li.append(inp);
+      const segs=it.t.split(/\[([^\]]+)\]/);const ins=[];
+      segs.forEach((s,k)=>{if(k%2===0){li.append(s);}else{const inp=mk('input');inp.type='text';inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');ins.push(inp);li.append(inp);if(s!=='?')li.append(' ',mk('span','hint','('+s+')'));}});
+      li.append(fix);
+      fns.push(()=>{let all=true;const corr=[];ins.forEach((inp,k)=>{const acc=it.a[k];const N=sec.loose?normL:norm;const g=N(inp.value);const ok=acc.some(a=>N(a)===g)||acc.some(a=>/^has /.test(a)&&a.replace(/^has /,'is ')===g);inp.readOnly=true;inp.classList.add(ok?'ok1':'bad1');if(!ok)all=false;corr.push(acc.map(pretty).filter((v,j,a)=>a.indexOf(v)===j).join(' / '));});
+        fix.textContent=all?'':'✗ Правильно: '+corr.join('  …  ');return [li,all];});
+      li._reset=()=>{ins.forEach(i=>{i.value='';i.readOnly=false;i.classList.remove('ok1','bad1');});};
     }
-    li.append(mk('div','fix'));
-    list.append(li);
   });
+  checks.push({fns,sc,n:sec.items.length,ol});
 });
-const WHY=[null,null,["Tom = he → <u>+s</u>: works.", "he; після -sh → <u>+es</u>: finishes.", "he → <u>doesn't</u> + have.", "His sister = she; приголосна + y → <u>-ies</u>: tries.", "he; після -ch → <u>+es</u>: watches.", "he → <u>doesn't</u> + like.", "His parents = they → без -s: <u>live</u>.", "They → <u>don't</u> + use.", "he; після -o → <u>+es</u>: goes.", "she; приголосна + y → <u>-ies</u>: studies.", "I → <u>don't</u> + think.", "he; have → <u>has</u>."],["Питання + you → What <u>do</u> you do?", "Where + <u>do</u> you live?", "<u>Do</u> you like…?", "your sister = she → <u>Does</u>…have?", "What + <u>do</u> you do…?", "What kind of music + <u>do</u> you listen to?", "your best friend = he / she → Where <u>does</u>…work?", "How often + <u>do</u> you go out?"]];
-function showWhy(fix,ans,note){fix.textContent='';const box=mk('div','why');box.append(mk('div','why-ans','Правильна відповідь: '+ans));const ul=mk('ul');const x=mk('li');x.innerHTML=note;ul.append(x);box.append(ul);fix.append(box);}
+const WHY_LANG='uk';
+function showWhy(li){const fix=li.querySelector('.fix');const ans=fix.textContent.replace(/^✗ Правильно:\s*/,'');fix.textContent='';
+  const box=mk('div','why');box.append(mk('div','why-ans',(WHY_LANG==='en'?'Correct answer: ':'Правильна відповідь: ')+ans));
+  const ul=mk('ul');li._why.forEach(h=>{const x=mk('li');x.innerHTML=h;ul.append(x);});box.append(ul);fix.append(box);}
 const $=id=>document.getElementById(id);
-$('check').onclick=()=>{
-  let total=0,max=0;
-  S.forEach((sec,si)=>{
-    const lis=document.querySelectorAll('#s'+si+' li.q'); let sc=0;
-    sec.items.forEach((it,i)=>{
-      const li=lis[i], fix=li.querySelector('.fix'); let ok, right;
-      if(sec.type==='choice'){
-        const pick=state[si][i]; ok=pick===it[2]; right=it[1][it[2]];
-        li.querySelectorAll('.opt').forEach((b,k)=>{b.classList.remove('sel');if(k===it[2])b.classList.add('right');else if(k===pick)b.classList.add('wrong');});
-      } else if(sec.type==='text'){
-        const inp=li.querySelector('input'); ok=it[3].includes(norm(inp.value)); right=it[3].map(a=>show[a]||a).filter((a,j,arr)=>!(a==='hardworking'||a==='hard working')).join(' / '); inp.readOnly=true;
-      } else {
-        const inp=li.querySelector('input'); ok=norm(inp.value)===norm(it[1]); right=it[1]; inp.readOnly=true;
-      }
-      li.dataset.done='1'; li.classList.add(ok?'ok':'bad');
-      fix.textContent=ok?'':'✗ Правильно: '+right;
-      const empty=!ok&&(sec.type==='choice'?state[si][i]===undefined:!li.querySelector('input').value.trim());
-      if(empty){fix.textContent='Немає відповіді. Спробуй ще раз!';fix.classList.add('empty');li.querySelectorAll('.opt.right').forEach(x=>x.classList.remove('right'));}
-      else if(!ok&&WHY[si])showWhy(fix,right,WHY[si][i]);
-      if(ok)sc++;
-    });
-    document.querySelector('#s'+si+' .secscore').textContent=sc+' / '+sec.items.length;
-    total+=sc; max+=sec.items.length;
-  });
-  $('check').disabled=true; $('result').style.display='block';
-  $('score').textContent=total+' / '+max; $('result').scrollIntoView({behavior:'smooth'});
-};
-$('again').onclick=()=>{
-  document.querySelectorAll('li.q').forEach(li=>{li.classList.remove('ok','bad');delete li.dataset.done;li.querySelector('.fix').textContent='';li.querySelector('.fix').classList.remove('empty');
-    const inp=li.querySelector('input'); if(inp){inp.value='';inp.readOnly=false;}
-    li.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel','right','wrong'));});
-  state.forEach(a=>a.length=0); document.querySelectorAll('.secscore').forEach(e=>e.textContent='');
-  $('check').disabled=false; $('result').style.display='none'; window.scrollTo({top:0,behavior:'smooth'});
-};
+$('check').onclick=()=>{let t=0,m=0;checks.forEach(c=>{let s=0;c.fns.forEach(f=>{const [li,ok]=f();li.dataset.done='1';li.classList.add(ok?'ok':'bad');const _empty=!ok&&![...li.querySelectorAll('input')].some(i=>i.value.trim())&&![...li.querySelectorAll('select')].some(x=>x.value)&&!li.querySelector('.opt.wrong');if(_empty){const fx=li.querySelector('.fix');fx.textContent=(WHY_LANG==='en'?'No answer. Try again!':'Немає відповіді. Спробуй ще раз!');fx.classList.add('empty');li.querySelectorAll('.opt.right').forEach(x=>x.classList.remove('right'));}else if(!ok&&li._why)showWhy(li);if(ok)s++;});c.sc.textContent=s+' / '+c.n;t+=s;m+=c.n;});
+  $('check').disabled=true;$('result').style.display='block';$('score').textContent=t+' / '+m;$('result').scrollIntoView({behavior:'smooth'});};
+$('again').onclick=()=>{document.querySelectorAll('li.q').forEach(li=>{li.classList.remove('ok','bad');delete li.dataset.done;li.querySelector('.fix').textContent='';li.querySelector('.fix').classList.remove('empty');li._reset&&li._reset();});
+  checks.forEach(c=>c.sc.textContent='');$('check').disabled=false;$('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'});};
 </script>
-
 <!-- site-dnd --><script src="/dnd.js"></script><!-- /site-dnd -->
 
 <!-- site-footer --><footer class="site-footer" id="contacts"><div class="fwrap"><div class="fcol fabout"><div class="fbrand">Your Digital Workbook</div><p>Liliia Labiak · English teacher.<br>Exercises for the lessons we do together.</p></div><div class="fcol"><h4>Contact</h4><a href="mailto:lilia.labiak17012002@gmail.com">lilia.labiak17012002@gmail.com</a><a href="tel:+380989960039">+380 98 996 00 39</a><a href="https://t.me/Lilia_labiak">Telegram: @Lilia_labiak</a></div><div class="fcol"><h4>Info</h4><a href="/terms">Terms &amp; Conditions</a></div></div><div class="fbottom"><span>© 2026 Liliia Labiak</span><span>English practice · A1–C1</span></div></footer><!-- /site-footer -->
