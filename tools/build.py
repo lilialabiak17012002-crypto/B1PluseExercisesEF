@@ -32,11 +32,11 @@ LEVELS = [  # folder, code, name, colour class, section
 ]
 SECTIONS = [(GE, 'English for life'), (BE, 'English for work')]
 STICKER = {GE: ('climb', 'Sticker: a student climbing a staircase of books'), BE: ('presentation', 'Sticker: a presentation at work')}
-STICKERS = {'climb': 'Sticker: a student climbing a staircase of books', 'desk': 'Sticker: a student working at a laptop',
+STICKERS = {'study': 'Sticker: two students writing in notebooks', 'climb': 'Sticker: a student climbing a staircase of books', 'desk': 'Sticker: a student working at a laptop',
             'books': 'Sticker: a stack of books', 'friends': 'Sticker: two students talking with books',
             'think': 'Sticker: a student thinking', 'notes': 'Sticker: a student planning with sticky notes',
             'interview': 'Sticker: a job interview', 'presentation': 'Sticker: a presentation at work'}
-LEVEL_STICKER = {'beginner': 'books', 'a1': 'friends', 'a2': 'climb', 'b1-1': 'notes', 'b1-2': 'books', 'b1-plus': 'think', 'b2': 'desk',
+LEVEL_STICKER = {'beginner': 'study', 'a1': 'friends', 'a2': 'climb', 'b1-1': 'notes', 'b1-2': 'books', 'b1-plus': 'think', 'b2': 'desk',
                  'business-a2-b1': 'interview', 'business-b1-b2': 'presentation', 'business-b2-c1': 'think', 'business-c1': 'desk'}
 
 def level_sticker(folder):
