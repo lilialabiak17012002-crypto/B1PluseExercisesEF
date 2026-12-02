@@ -18,6 +18,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 
 GE, BE = 'General English', 'Business English'
 LEVELS = [  # folder, code, name, colour class, section
+    ('beginner', 'A0', 'Beginner', 'c-sand', GE),
     ('a1', 'A1', 'Elementary', 'c-blue', GE),
     ('a2', 'A2', 'Pre-Intermediate', 'c-butter', GE),
     ('b1-1', 'B1.1', 'Intermediate', 'c-blush', GE),
@@ -35,7 +36,7 @@ STICKERS = {'climb': 'Sticker: a student climbing a staircase of books', 'desk':
             'books': 'Sticker: a stack of books', 'friends': 'Sticker: two students talking with books',
             'think': 'Sticker: a student thinking', 'notes': 'Sticker: a student planning with sticky notes',
             'interview': 'Sticker: a job interview', 'presentation': 'Sticker: a presentation at work'}
-LEVEL_STICKER = {'a1': 'friends', 'a2': 'climb', 'b1-1': 'notes', 'b1-2': 'books', 'b1-plus': 'think', 'b2': 'desk',
+LEVEL_STICKER = {'beginner': 'books', 'a1': 'friends', 'a2': 'climb', 'b1-1': 'notes', 'b1-2': 'books', 'b1-plus': 'think', 'b2': 'desk',
                  'business-a2-b1': 'interview', 'business-b1-b2': 'presentation', 'business-b2-c1': 'think', 'business-c1': 'desk'}
 
 def level_sticker(folder):
@@ -51,7 +52,7 @@ DESC_OVERRIDE = {
     'a2/revise-present-simple-continuous': 'Revision: present simple and present continuous',
 }
 
-GROUPED = {'b1-1': 'Unit', 'b1-2': 'File', 'a1': 'File', 'b1-plus': 'File'}  # one card per sub-unit (1A, 1B…) with Vocabulary / Grammar; value = heading word
+GROUPED = {'beginner': 'File', 'b1-1': 'Unit', 'b1-2': 'File', 'a1': 'File', 'b1-plus': 'File'}  # one card per sub-unit (1A, 1B…) with Vocabulary / Grammar; value = heading word
 UNIT_RE = re.compile(r'^(\d+[A-Z])\s+(?:(.+?)\s+·\s+)?(Vocabulary|Grammar|Additional Grammar)\s*:\s*(.*)$')
 KIND_ORDER = {'Vocabulary': 0, 'Grammar': 1, 'Additional Grammar': 2}
 
