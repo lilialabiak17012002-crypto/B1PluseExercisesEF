@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#4f7cff;--green:#22a06b;--red:#e5484d;--ink:#1e2433;--muted:#6b7280;--bg:#f6f7fb;
-  --p-read:#F3DF96;--p-read-ink:#5B4A12;--p-listen:#BCD7EF;--p-listen-ink:#20476E;--p-gram:#F1D3CF;--p-gram-ink:#7A2E35;}
+  --p-speak:#CDE8D3;--p-speak-ink:#1F5133;--p-read:#F3DF96;--p-read-ink:#5B4A12;--p-listen:#BCD7EF;--p-listen-ink:#20476E;--p-gram:#F1D3CF;--p-gram-ink:#7A2E35;}
 *{box-sizing:border-box}
 body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg);}
 .wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
@@ -31,6 +31,7 @@ h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-w
 /* tab pills */
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .pill{font:inherit;font-size:15px;font-weight:600;border:2px solid transparent;border-radius:999px;padding:8px 18px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;opacity:.55}
+.pill[data-tab="speaking"]{background:var(--p-speak);color:var(--p-speak-ink)}
 .pill[data-tab="reading"]{background:var(--p-read);color:var(--p-read-ink)}
 .pill[data-tab="listening"]{background:var(--p-listen);color:var(--p-listen-ink)}
 .pill[data-tab="grammar"]{background:var(--p-gram);color:var(--p-gram-ink)}
@@ -84,6 +85,25 @@ button.big{font:inherit;font-weight:600;border:none;border-radius:12px;padding:1
 .donecard{text-align:center}
 .donecard .big-ok{font-size:44px;font-weight:700;margin:6px 0}
 .status{font-size:14px;color:var(--muted)}
+
+/* speaking */
+.timing{display:inline-block;font-size:13px;font-weight:600;color:var(--p-speak-ink);background:var(--p-speak);border-radius:999px;padding:3px 12px;margin:0 0 10px}
+.prompt{font-size:16.5px;line-height:1.65;margin:0 0 8px}
+.pts{margin:0 0 12px;padding-left:22px;font-size:16px;line-height:1.7}
+.warm{margin:0;padding-left:22px;font-size:16.5px;line-height:1.65}
+.warm li{margin-bottom:10px}
+.topics{display:grid;gap:10px;margin:4px 0 12px}
+.topic{border:2px solid #e3e8ef;border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.55}
+.topic b{display:block;margin-bottom:2px}
+.choose{font-weight:700;color:var(--red);margin:0 0 8px}
+.timer{background:#f1f8f3;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.trow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tbtn{font:inherit;font-weight:600;border:none;border-radius:999px;padding:9px 20px;background:#2f8f55;color:#fff;cursor:pointer}
+.tbtn.sec{background:#e2ebe5;color:var(--ink)}
+.tphase{font-weight:700;font-size:15px;min-width:120px}
+.tclock{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;min-width:64px}
+.timer .bar{background:#d5e8db;flex:none;width:100%}.timer .bar span{background:#2f8f55;transition:width .25s linear}
+.timer.speak .tphase{color:var(--red)}.timer.speak .bar span{background:var(--red)}
 </style>
 <!-- site-head --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/img/icon-32.png"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="stylesheet" href="/chrome.css"><link rel="stylesheet" href="/lesson-theme.css"><!-- /site-head -->
 </head>
@@ -92,14 +112,15 @@ button.big{font:inherit;font-weight:600;border:none;border-radius:12px;padding:1
 <div class="wrap">
 <!-- site-nav --><nav class="sitenav"><a href="/business-c1">← All C1 lessons</a><a href="/">All levels</a></nav><!-- /site-nav -->
 
-<h1>Level assessment</h1><p class="sub">Business English · Reading, listening and grammar (B2–C1)</p>
+<h1>Level assessment</h1><p class="sub">Business English · Speaking, reading, listening and grammar (B2–C1)</p>
 
 <!-- START -->
 <section class="card" id="start">
   <h2><span class="num">✎</span>Before you start</h2>
   <ul class="rules">
-    <li>There are three parts: <b>Reading</b>, <b>Listening</b> and <b>Grammar</b>. Do them in this order.</li>
-    <li>At the end of each part, press <b>Submit and continue</b>. You can’t change your answers after that.</li>
+    <li>There are four parts: <b>Speaking</b>, <b>Reading</b>, <b>Listening</b> and <b>Grammar</b>. Do them in this order.</li>
+    <li><b>Speaking</b> is done with your teacher. Each task has time to prepare and time to speak.</li>
+    <li>At the end of each written part, press <b>Submit and continue</b>. You can’t change your answers after that.</li>
     <li>You will hear each recording <b>twice</b>.</li>
     <li>Don’t use a dictionary or translator. It’s fine not to know everything!</li>
   </ul>
@@ -112,11 +133,65 @@ button.big{font:inherit;font-weight:600;border:none;border-radius:12px;padding:1
 <!-- TEST -->
 <div id="test" hidden>
   <div class="pills" role="tablist">
+    <button class="pill" type="button" role="tab" data-tab="speaking">Speaking <span class="mark"></span></button>
     <button class="pill" type="button" role="tab" data-tab="reading">Reading <span class="mark"></span></button>
     <button class="pill" type="button" role="tab" data-tab="listening">Listening <span class="mark"></span></button>
     <button class="pill" type="button" role="tab" data-tab="grammar">Grammar <span class="mark"></span></button>
   </div>
   <p class="who" id="who"></p>
+
+  <!-- SPEAKING -->
+  <section data-panel="speaking" hidden>
+    <div class="card">
+      <h2><span class="num">✦</span>Warm-up</h2>
+      <p class="task">Answer your teacher’s questions. There’s no time limit.</p>
+      <ol class="warm" style="list-style:decimal">
+        <li>What do you enjoy doing when you’re not working, and how do you balance your work and personal life?</li>
+        <li>How do you grow as a developer? What resources, communities or events do you use to stay on top of industry news?</li>
+        <li>Where do you see yourself in five years? Which technologies would you like to develop your skills in? Do you see yourself moving into leadership, or staying on the technical side?</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2><span class="num">1</span>Giving advice</h2>
+      <span class="timing">Prepare 30 sec · Speak 90 sec</span>
+      <p class="prompt">Your friend wants to find a new job in the tech industry. Give them some advice on how to find one. You could talk about:</p>
+      <ul class="pts"><li>how to set up and improve their <b>LinkedIn profile</b></li><li>how to <b>prepare their CV</b></li><li><b>where</b> to look for vacancies and <b>when</b> to apply</li><li><b>how</b> to apply and stand out from other candidates</li></ul>
+      <div class="timer" data-prep="30" data-speak="90"></div>
+    </div>
+    <div class="card">
+      <h2><span class="num">2</span>Personal experience: work</h2>
+      <span class="timing">Prepare 30 sec · Speak 90 sec</span>
+      <p class="prompt">Tell me about a time when you worked on a challenging project. Talk about:</p>
+      <ul class="pts"><li>what the project was and <b>why</b> it was challenging</li><li>how you <b>handled your tasks</b> and responsibilities</li><li>how you <b>collaborated with your team</b></li><li>how you <b>managed business stakeholders</b> (expectations, updates, disagreements)</li><li>what the <b>result</b> was and what you <b>learned</b></li></ul>
+      <div class="timer" data-prep="30" data-speak="90"></div>
+    </div>
+    <div class="card">
+      <h2><span class="num">3</span>Personal experience: life</h2>
+      <span class="timing">Prepare 30 sec · Speak 90 sec</span>
+      <p class="choose">Choose ONE topic and answer.</p>
+      <div class="topics">
+        <div class="topic"><b>A. A trip that didn’t go as planned</b>Where you went and who with; what went wrong; what you did about it; how it ended and what you’d do differently.</div>
+        <div class="topic"><b>B. A university project you led</b>What the project was; how you put the team together and shared the work; a problem in the team and how you solved it; the result.</div>
+        <div class="topic"><b>C. Learning something new outside work</b> (a sport, an instrument, a language). Why you started; what was hard at the beginning; how you kept yourself motivated; where you are now.</div>
+        <div class="topic"><b>D. An event you organised</b> (a celebration, a trip, a meet-up). Planning and preparation; something unexpected that happened; how people reacted.</div>
+      </div>
+      <div class="timer" data-prep="30" data-speak="90"></div>
+    </div>
+    <div class="card">
+      <h2><span class="num">4</span>A difficult situation: the client</h2>
+      <span class="timing">Prepare 60 sec · Speak 90 sec</span>
+      <p class="prompt">You are the team lead on an important project. In the middle of the project, the client tells you they are unhappy with the speed of delivery. Explain to the client why the project has its current release schedule:</p>
+      <ul class="pts"><li>give <b>several reasons</b> for the timeline (scope, dependencies, testing, quality, team capacity…)</li><li><b>show understanding</b> of the client’s concerns</li><li>offer <b>alternative solutions</b> to meet them halfway (a phased release, an MVP first, re-prioritising features…)</li><li>agree on <b>next steps</b> and how you’ll keep them updated</li></ul>
+      <div class="timer" data-prep="60" data-speak="90"></div>
+    </div>
+    <div class="card">
+      <h2><span class="num">5</span>A difficult situation: your colleague</h2>
+      <span class="timing">Prepare 60 sec · Speak 90 sec</span>
+      <p class="prompt">Your colleague, a front-end developer, doesn’t seem to be focusing on the tasks marked as high priority. You are fixing an important bug, but you are blocked because your colleague hasn’t solved the issues your work depends on. Now your manager is blaming you for missing the deadline. Talk to your colleague and agree on a communication plan:</p>
+      <ul class="pts"><li>describe the problem <b>calmly and without blaming</b></li><li>explain <b>how it affects</b> your work and the deadline</li><li><b>listen</b> to their side and suggest how you can prioritise tasks together</li><li>agree on <b>how you’ll communicate</b> from now on (stand-ups, flagging blockers early, a shared board…)</li><li>decide <b>what to tell the manager</b></li></ul>
+      <div class="timer" data-prep="60" data-speak="90"></div>
+    </div>
+  </section>
 
   <!-- READING -->
   <section data-panel="reading" hidden>
@@ -217,6 +292,7 @@ const SETS={
     {t:'What was the problem with annual reviews?',o:['Team members weren’t encouraged to give negative feedback.','The manager talked about himself more than the employee.','Employees were treated as though they all had the same experience.'],c:2}]}
 };
 const TABS=[
+  {id:'speaking',name:'Speaking',sets:[],live:true},
   {id:'reading',name:'Reading',sets:['r_gist','r_tfng','r_vocab']},
   {id:'listening',name:'Listening',sets:['l_tf','l_mc1','l_mc2']},
   {id:'grammar',name:'Grammar',sets:[],soon:true}
@@ -227,7 +303,7 @@ const $=id=>document.getElementById(id);
 const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
 
 if(location.hash==='#reset'){try{localStorage.removeItem(KEY);}catch(e){}history.replaceState(null,'',location.pathname);}
-let state={name:'',picks:{},submitted:{},current:'reading'};
+let state={name:'',picks:{},submitted:{},current:'speaking'};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.name)state=Object.assign(state,s);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
 
@@ -267,18 +343,45 @@ document.querySelectorAll('.player').forEach((p,pi)=>{
   p._audio=audio;paint();
 });
 
+/* speaking timers: preparation, then speaking */
+const timers=[];
+let actx=null;
+function beep(f){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.5);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.5);}catch(e){}}
+function stopTimers(){timers.forEach(t=>t.reset());}
+document.querySelectorAll('.timer').forEach(el=>{
+  const prep=+el.dataset.prep,speak=+el.dataset.speak;
+  const phase=mk('span','tphase','Ready'),clock=mk('span','tclock','');
+  const go=mk('button','tbtn','▶ Start preparing');go.type='button';
+  const skip=mk('button','tbtn sec','Start speaking now');skip.type='button';skip.hidden=true;
+  const again=mk('button','tbtn sec','↺ Start again');again.type='button';again.hidden=true;
+  const bar=mk('div','bar');const fill=mk('span');bar.append(fill);
+  const r1=mk('div','trow');r1.append(phase,clock,go,skip,again);el.append(r1,bar);
+  let iv=null,mode='idle',end=0,total=0;
+  const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  function tick(){const left=Math.max(0,Math.ceil((end-Date.now())/1000));clock.textContent=fmt(left);fill.style.width=(left/total*100)+'%';
+    if(left<=0){if(mode==='prep')startSpeak();else finish();}}
+  function run(m,secs,label){clearInterval(iv);mode=m;total=secs;end=Date.now()+secs*1000;phase.textContent=label;el.classList.toggle('speak',m==='speak');tick();iv=setInterval(tick,250);}
+  function startSpeak(){beep(880);skip.hidden=true;again.hidden=false;run('speak',speak,'Speak now');}
+  function finish(){clearInterval(iv);mode='done';beep(440);phase.textContent='Time’s up';clock.textContent='0:00';fill.style.width='0';el.classList.remove('speak');}
+  function reset(){clearInterval(iv);mode='idle';phase.textContent='Ready';clock.textContent=fmt(prep);fill.style.width='100%';el.classList.remove('speak');go.hidden=false;skip.hidden=true;again.hidden=true;}
+  go.onclick=()=>{stopTimers();go.hidden=true;skip.hidden=false;again.hidden=false;run('prep',prep,'Preparation');};
+  skip.onclick=startSpeak;again.onclick=reset;
+  timers.push({reset});reset();
+});
+
 /* tabs */
 const pills=[...document.querySelectorAll('.pill')];
 function show(tab){
   state.current=tab;save();
   document.querySelectorAll('[data-panel]').forEach(s=>s.hidden=s.dataset.panel!==tab);
   document.querySelectorAll('.player').forEach(p=>{if(!p.closest('[data-panel]').hidden)return;p._audio.pause();});
+  if(tab!=='speaking')stopTimers();
   const t=TABS.find(x=>x.id===tab);
   pills.forEach(p=>{const tid=p.dataset.tab;p.classList.toggle('active',tid===tab);p.setAttribute('aria-selected',tid===tab);
     p.classList.toggle('done',!!state.submitted[tid]);p.querySelector('.mark').textContent=state.submitted[tid]?'✓':'';
     const i=TABS.findIndex(x=>x.id===tid);p.disabled=!(i===0||state.submitted[TABS[i-1].id]);});
   const panel=document.querySelector(`[data-panel="${tab}"]`);panel.classList.toggle('locked',!!state.submitted[tab]);
-  $('submitcard').hidden=!!t.soon||!!state.submitted[tab];$('confirm').hidden=true;$('status').textContent='';
+  $('submitcard').hidden=!!t.soon||!!state.submitted[tab];$('submit').textContent=t.live?'Finish speaking and continue':'Submit and continue';$('confirm').hidden=true;$('status').textContent='';
   $('done').hidden=!TABS.filter(x=>!x.soon).every(x=>state.submitted[x.id])||!t.soon;
   if(t.soon&&!$('done').hidden){$('grammarsoon').querySelector('p').textContent='The grammar part isn’t ready yet. Your teacher will tell you when to do it.';}
   window.scrollTo({top:0,behavior:'smooth'});
@@ -304,6 +407,7 @@ async function send(payload){
 }
 async function doSubmit(){
   const tab=state.current,t=TABS.find(x=>x.id===tab),g=grade(tab);
+  if(t.live){stopTimers();state.submitted[tab]=true;save();show(TABS[TABS.findIndex(x=>x.id===tab)+1].id);return;}
   $('submit').disabled=true;$('confirm').hidden=true;$('status').textContent='Sending…';
   let ok=false;
   for(let i=0;i<3&&!ok;i++){try{ok=await send({name:state.name,section:t.name,score:g.score,max:g.max,answers:g.answers});}catch(e){await new Promise(r=>setTimeout(r,1500));}}
@@ -313,6 +417,7 @@ async function doSubmit(){
   show(next?next.id:tab);
 }
 $('submit').onclick=()=>{
+  if(TABS.find(x=>x.id===state.current).live){doSubmit();return;}
   const g=grade(state.current);
   document.querySelectorAll('li.q').forEach(li=>li.classList.remove('missing'));
   if(g.missing.length){g.missing.forEach(q=>q.li.classList.add('missing'));
@@ -324,7 +429,7 @@ $('confirmyes').onclick=doSubmit;
 $('confirmno').onclick=()=>{$('confirm').hidden=true;const m=document.querySelector('[data-panel]:not([hidden]) li.q.missing');if(m)m.scrollIntoView({behavior:'smooth',block:'center'});};
 
 /* start */
-function begin(){$('start').hidden=true;$('test').hidden=false;$('who').textContent='Student: '+state.name;show(state.current||'reading');}
+function begin(){$('start').hidden=true;$('test').hidden=false;$('who').textContent='Student: '+state.name;show(state.current||'speaking');}
 $('startbtn').onclick=()=>{
   const f=$('fname').value.trim(),l=$('lname').value.trim();
   if(!f||!l){$('starterr').textContent='Please write your first name and surname.';return;}
