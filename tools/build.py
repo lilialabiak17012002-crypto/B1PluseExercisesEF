@@ -18,8 +18,8 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 
 GE, BE = 'General English', 'Business English'
 LEVELS = [  # folder, code, name, colour class, section
-    ('beginner', 'A0', 'Beginner', 'c-sand', GE),
-    ('a1', 'A1', 'Elementary', 'c-blue', GE),
+    ('beginner', 'A1', 'Beginner', 'c-sand', GE),
+    ('a1', 'A1+', 'Elementary', 'c-blue', GE),
     ('a2', 'A2', 'Pre-Intermediate', 'c-butter', GE),
     ('b1-1', 'B1.1', 'Intermediate', 'c-blush', GE),
     ('b1-2', 'B1.2', 'Intermediate', 'c-peach', GE),
