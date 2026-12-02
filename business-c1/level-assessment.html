@@ -226,6 +226,7 @@ const LABEL={r_gist:'Main idea',r_tfng:'T/F/NG',r_vocab:'Words',l_tf:'Rec.1 T/F'
 const $=id=>document.getElementById(id);
 const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
 
+if(location.hash==='#reset'){try{localStorage.removeItem(KEY);}catch(e){}history.replaceState(null,'',location.pathname);}
 let state={name:'',picks:{},submitted:{},current:'reading'};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.name)state=Object.assign(state,s);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
