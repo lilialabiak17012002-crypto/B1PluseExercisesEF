@@ -231,10 +231,8 @@ button.big{font:inherit;font-weight:600;border:none;border-radius:12px;padding:1
 
   <!-- GRAMMAR -->
   <section data-panel="grammar" hidden>
-    <div class="card soon" id="grammarsoon">
-      <h2 style="justify-content:center">Grammar</h2>
-      <p>This part isn’t ready yet. Your teacher will tell you when to do it.</p>
-    </div>
+    <div class="card"><h2><span class="num">1</span>Vocabulary from your lessons</h2><p class="task">Choose the correct answer.</p><ol data-set="g_vocab"></ol></div>
+    <div class="card"><h2><span class="num">2</span>Grammar</h2><p class="task">Choose the correct answer.</p><ol data-set="g_gram"></ol></div>
   </section>
 
   <div class="card" id="submitcard">
@@ -259,6 +257,8 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyaOSuFzXtMDmthKKpZ-eM
 
 const TFNG=['True','False','Not given'], TF=['True','False'];
 const SETS={
+  g_vocab:{"items": [{"t": "If we sell 500 units a month, we’ll just ___: no profit, but no loss either.", "o": ["break even", "take off", "pay off"], "c": 0, "lv": "B2"}, {"t": "Our ___ on handmade soap is high: it costs €2 to make and sells for €9.", "o": ["demand", "overhead costs", "profit margin"], "c": 2, "lv": "B2"}, {"t": "We buy our coffee beans in bulk from a ___, which is much cheaper than a supermarket.", "o": ["retailer", "wholesaler", "franchise"], "c": 1, "lv": "B2"}, {"t": "Admitting your mistakes can help you ___ trust with clients.", "o": ["build on", "make", "build up"], "c": 2, "lv": "B2"}, {"t": "She signed up for the gym ___ and regretted it a week later.", "o": ["on a whim", "on purpose", "knowing full well"], "c": 0, "lv": "C1"}, {"t": "The board ___ the CEO in November, but he was ___ five days later.", "o": ["reinstated / ousted", "ousted / reinstated", "audited / steered"], "c": 1, "lv": "C1"}, {"t": "If you don’t update your LinkedIn profile, you might ___ great opportunities.", "o": ["make up for", "drop out of", "miss out on"], "c": 2, "lv": "B2"}, {"t": "Signing up takes one click, but cancelling is almost impossible. This trick is called a ___.", "o": ["roach motel", "Pavlovian response", "personal brand"], "c": 0, "lv": "C1"}]},
+  g_gram:{"items": [{"t": "I ___ in this company since 2021.", "o": ["work", "have been working", "am working"], "c": 1, "lv": "B1"}, {"t": "If the price ___ lower, more people would buy it.", "o": ["is", "had been", "were"], "c": 2, "lv": "B1"}, {"t": "Sales fell sharply. ___, the company had to cut costs.", "o": ["Therefore", "Although", "Whereas"], "c": 0, "lv": "B2"}, {"t": "___ the high price, the product sold out in hours.", "o": ["Although", "Despite", "However"], "c": 1, "lv": "B2"}, {"t": "We need to ___ our website redesigned before Black Friday.", "o": ["make", "let", "get"], "c": 2, "lv": "B2"}, {"t": "By the time the board met, Huang ___ already resigned.", "o": ["had", "has", "was"], "c": 0, "lv": "B2"}, {"t": "The new chip ___ next year.", "o": ["will release", "is going to be released", "is releasing"], "c": 1, "lv": "B2"}, {"t": "___, the CEO had known about the problem for months. (= people say so)", "o": ["Eventually", "Inevitably", "Apparently"], "c": 2, "lv": "B2"}, {"t": "He didn’t reply to my email. He ___ it.", "o": ["can’t have seen", "mustn’t have seen", "shouldn’t see"], "c": 0, "lv": "B2+"}, {"t": "I wish I ___ that subscription. Now I can’t cancel it!", "o": ["didn’t buy", "hadn’t bought", "haven’t bought"], "c": 1, "lv": "C1"}, {"t": "If I had invested in Nvidia ten years ago, I ___ rich now.", "o": ["would have been", "will be", "would be"], "c": 2, "lv": "C1"}, {"t": "Not only ___ the deadline, but he also went over budget.", "o": ["did he miss", "he missed", "he did miss"], "c": 0, "lv": "C1"}]},
   r_gist:{items:[
     {t:'What is the text mainly about?',o:['How Nvidia became one of the world’s most valuable companies','A CEO’s departure and return, and what it showed about the company','How Chinese spies steal technology from US companies','Why investors should not buy Nvidia shares'],c:1},
     {t:'What is the writer’s attitude in the last paragraph?',o:['fully supportive of the board','angry with Huang','raising doubts about the situation','neutral, only describing the facts'],c:2}]},
@@ -295,10 +295,10 @@ const TABS=[
   {id:'speaking',name:'Speaking',sets:[],live:true},
   {id:'reading',name:'Reading',sets:['r_gist','r_tfng','r_vocab']},
   {id:'listening',name:'Listening',sets:['l_tf','l_mc1','l_mc2']},
-  {id:'grammar',name:'Grammar',sets:[],soon:true}
+  {id:'grammar',name:'Grammar',sets:['g_vocab','g_gram']}
 ];
 const KEY='yd-level-assessment-v1';
-const LABEL={r_gist:'Main idea',r_tfng:'T/F/NG',r_vocab:'Words',l_tf:'Rec.1 T/F',l_mc1:'Rec.1 choice',l_mc2:'Rec.2'};
+const LABEL={r_gist:'Main idea',r_tfng:'T/F/NG',r_vocab:'Words',l_tf:'Rec.1 T/F',l_mc1:'Rec.1 choice',l_mc2:'Rec.2',g_vocab:'Vocab',g_gram:'Grammar'};
 const $=id=>document.getElementById(id);
 const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
 
@@ -382,8 +382,7 @@ function show(tab){
     const i=TABS.findIndex(x=>x.id===tid);p.disabled=!(i===0||state.submitted[TABS[i-1].id]);});
   const panel=document.querySelector(`[data-panel="${tab}"]`);panel.classList.toggle('locked',!!state.submitted[tab]);
   $('submitcard').hidden=!!t.soon||!!state.submitted[tab];$('submit').textContent=t.live?'Finish speaking and continue':'Submit and continue';$('confirm').hidden=true;$('status').textContent='';
-  $('done').hidden=!TABS.filter(x=>!x.soon).every(x=>state.submitted[x.id])||!t.soon;
-  if(t.soon&&!$('done').hidden){$('grammarsoon').querySelector('p').textContent='The grammar part isn’t ready yet. Your teacher will tell you when to do it.';}
+  $('done').hidden=!TABS.every(x=>state.submitted[x.id]);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 pills.forEach(p=>p.onclick=()=>{if(!p.disabled)show(p.dataset.tab);});
@@ -393,7 +392,7 @@ function grade(tab){
   const t=TABS.find(x=>x.id===tab);let score=0,max=0,parts=[],missing=[];
   t.sets.forEach(sid=>qs[sid].forEach(q=>{
     max++;const pick=state.picks[q.id];const keys=q.set.keys||['A','B','C','D'];
-    const label=(LABEL[sid]||sid)+' '+(qs[sid].indexOf(q)+1);
+    const label=(LABEL[sid]||sid)+' '+(qs[sid].indexOf(q)+1)+(q.it.lv?' ('+q.it.lv+')':'');
     if(pick==null){missing.push(q);parts.push(label+': — ✗→'+keys[q.it.c]);}
     else if(pick===q.it.c){score++;parts.push(label+': '+keys[pick]+' ✓');}
     else parts.push(label+': '+keys[pick]+' ✗→'+keys[q.it.c]);
