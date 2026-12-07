@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Day, My Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#4f7cff;--green:#22a06b;--red:#e5484d;--ink:#1e2433;--muted:#6b7280;--bg:#f6f7fb;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg);}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+.card{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:16px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pill{border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.pill.to{background:#eaf0ff;color:var(--blue)}.pill.ing{background:#e6f6ee;color:var(--green)}.pill.sh{background:#fff3e0;color:#d9822b}
+label.name{display:block;font-weight:600;margin-bottom:6px}
+input[type=text]{font:inherit;border:2px solid #dfe3ea;border-radius:10px;padding:8px 12px;outline:none;transition:border-color .15s}
+input[type=text]:focus{border-color:var(--blue)}
+#name{width:100%;max-width:340px}
+ol{margin:0;padding:0;list-style:none;counter-reset:q}
+li.q{counter-increment:q;padding:14px 0;border-bottom:1px dashed #e5e7eb;line-height:2.1;font-size:17px}
+li.q:last-child{border-bottom:none}
+li.q::before{content:counter(q) ".";font-weight:600;color:var(--muted);margin-right:8px;display:inline-block;min-width:26px}
+li.q input{width:190px;padding:4px 10px;margin:0 4px}
+.hint{color:var(--muted);font-style:italic}
+li.q.ok input{border-color:var(--green);background:#effaf4}
+li.q.bad input{border-color:var(--red);background:#fff1f1}
+.fix{display:none;margin-left:34px;font-size:15px;line-height:1.5}
+li.q.bad .fix{display:block;color:var(--red)}
+li.q.ok .fix.both{display:block;color:var(--green)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+button{font:inherit;font-weight:600;border:none;border-radius:12px;padding:12px 22px;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.primary:disabled{opacity:.5;cursor:default}
+.ghost{background:#eef0f5;color:var(--ink)}
+#result{display:none;text-align:center}
+#score{font-size:44px;font-weight:700;margin:4px 0}
+#status{font-size:15px;margin-top:6px}
+.err{color:var(--red);font-size:14px;margin-top:6px;display:none}
+#teacher{display:none}
+#teacher h2{margin:0 0 12px;font-size:20px}
+.att{border:1px solid #e5e7eb;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.att summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.att .s{font-weight:700}
+.att ul{margin:8px 0 2px;padding-left:18px;font-size:14px}
+.att .when{color:var(--muted);font-size:13px}
+.rule{color:var(--muted);font-size:13px;display:block}
+.shot{font-size:15px;color:var(--muted);margin-top:8px}
+
+h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.num{background:var(--blue);color:#fff;border-radius:10px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.task{color:var(--muted);margin:0 0 6px;font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.bank span{background:#f2f6ff;color:var(--blue);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.secscore{margin-left:auto;font-size:14px;font-weight:600;color:var(--muted)}
+.opts{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle;margin:0 4px}
+.opt{font:inherit;font-size:15px;font-weight:500;border:2px solid #dfe3ea;background:#fff;border-radius:10px;padding:3px 12px;cursor:pointer;color:var(--ink)}
+.opt.sel{border-color:var(--blue);background:#eaf0ff}
+.opt.right{border-color:var(--green);background:#effaf4}
+.opt.wrong{border-color:var(--red);background:#fff1f1}
+li.q input{width:170px}
+li.q select{font:inherit;font-size:16px;border:2px solid #dfe3ea;border-radius:10px;padding:4px 8px;margin-left:8px;background:#fff;color:var(--ink)}
+li.q.ok select{border-color:var(--green);background:#effaf4} li.q.bad select{border-color:var(--red);background:#fff1f1}
+li.q input.ok1{border-color:var(--green);background:#effaf4} li.q input.bad1{border-color:var(--red);background:#fff1f1}
+.word{font-weight:600}
+.explain{background:#f2f6ff;border-left:5px solid var(--blue)}
+.explain h2{margin-bottom:10px}
+.explain p{margin:6px 0;font-size:15.5px;line-height:1.55}
+.explain table{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:15px}
+.explain td,.explain th{border:1px solid #d6def5;padding:7px 10px;text-align:left;vertical-align:top;background:#fff}
+.explain th{background:#e3eaff}
+.explain .ex{color:var(--blue);font-style:italic}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px}
+.tag.ps{background:#e6f6ee;color:var(--green)} .tag.pc{background:#eaf0ff;color:var(--blue)}
+.why{background:#F7F4EE;border:1px solid #E4DCCD;border-left:4px solid var(--ink);border-radius:10px;padding:12px 16px;margin:10px 0 4px;color:var(--ink);font-size:15.5px;line-height:1.6}
+.why-ans{color:var(--green);font-weight:700;margin-bottom:4px}
+.why ul{margin:0;padding-left:18px}.why li{margin:2px 0}.why li::marker{content:'▸  ';color:var(--muted)}
+.why u{text-decoration-thickness:1.5px;text-underline-offset:3px;font-weight:600}
+li.q.bad .fix.empty{color:var(--muted);font-style:italic}
+li.q select{max-width:100%}
+li.q.has-img img.qimg{display:block;width:100%;max-width:300px;aspect-ratio:3/2;object-fit:cover;border-radius:14px;margin:4px 0 10px}
+.explain p.warn{color:#c0392b;margin:6px 0}
+</style>
+<!-- site-head --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/img/icon-32.png"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="stylesheet" href="/chrome.css"><link rel="stylesheet" href="/lesson-theme.css"><!-- /site-head -->
+</head>
+<body>
+<!-- site-header --><header class="site-header"><div class="hwrap"><a class="brand" href="/"><img class="logo-slot" src="/img/logo.png" width="48" height="48" alt=""><span class="brand-name">Your Digital Workbook</span></a><nav class="hnav"><a href="/#levels">Levels</a><a href="#contacts">Contact</a></nav></div></header><!-- /site-header -->
+<div class="wrap">
+<!-- site-nav --><nav class="sitenav"><a href="/a2">← All A2 lessons</a><a href="/">All levels</a></nav><!-- /site-nav -->
+
+<h1>My Day, My Way</h1><p class="sub">Vocabulary: daily routine · Grammar: present simple</p>
+<div id="secs"></div>
+<div class="card"><div class="btns"><button class="primary" id="check">Перевірити</button></div></div>
+<div class="card" id="result"><div>Твій результат</div><div id="score"></div>
+<div class="shot">📸 Зроби скріншот і надішли вчительці.</div>
+<div class="btns" style="justify-content:center;margin-top:14px"><button class="ghost" id="again">Спробувати ще раз</button></div></div>
+</div><script>const SECS=[{"type": "explain", "html": "<h2><span class='num'>i</span>Daily routine · Мій день</h2>\n<p>Фрази, якими ми описуємо свій звичайний день.</p>\n<table><tr><th>Фраза</th><th>Переклад</th></tr>\n<tr><td>wake up</td><td>прокидатися</td></tr>\n<tr><td>turn off the alarm</td><td>вимкнути будильник</td></tr>\n<tr><td>get out of bed / get up</td><td>вставати з ліжка</td></tr>\n<tr><td>brush my teeth / brush my hair</td><td>чистити зуби / розчісувати волосся</td></tr>\n<tr><td>take a shower / take a bath</td><td>приймати душ / ванну</td></tr>\n<tr><td>get dressed</td><td>одягатися</td></tr>\n<tr><td>have / eat breakfast, lunch, dinner</td><td>снідати, обідати, вечеряти</td></tr>\n<tr><td>make tea / make coffee</td><td>заварювати чай / каву</td></tr>\n<tr><td>pack my lunch</td><td>пакувати собі обід</td></tr>\n<tr><td>leave the house</td><td>виходити з дому</td></tr>\n<tr><td>travel / go to work, to school</td><td>їхати на роботу, до школи</td></tr>\n<tr><td>start / finish work</td><td>починати / закінчувати роботу</td></tr>\n<tr><td>get ready for a run</td><td>збиратися на пробіжку</td></tr>\n<tr><td>go to the gym · work out · exercise</td><td>ходити в спортзал · тренуватися</td></tr>\n<tr><td>go shopping · do the grocery shopping</td><td>ходити по магазинах · купувати продукти</td></tr>\n<tr><td>cook dinner · cook something to eat</td><td>готувати вечерю · щось поїсти</td></tr>\n<tr><td>clean up the kitchen</td><td>прибирати на кухні</td></tr>\n<tr><td>take care of the dog</td><td>доглядати за собакою</td></tr>\n<tr><td>watch TV / Netflix · scroll through Instagram</td><td>дивитися телевізор / Netflix · гортати Instagram</td></tr>\n<tr><td>get ready for bed · go to bed</td><td>готуватися до сну · лягати спати</td></tr>\n<tr><td>skip breakfast</td><td>пропускати сніданок</td></tr>\n<tr><td>catch up with friends</td><td>бачитися з друзями, щоб поговорити</td></tr>\n</table>"}, {"type": "match", "n": 1, "title": "Sophie's daily routine", "task": "Match the actions with the pictures.", "pool": ["turn off the alarm", "get out of bed", "brush my hair", "pack my lunch", "make tea", "get ready for a run", "travel to work", "go to the gym", "cook dinner", "clean up the kitchen", "take care of the dog", "go to bed"], "items": [["go to bed", "go to bed"], ["brush my hair", "brush my hair"], ["clean up the kitchen", "clean up the kitchen"], ["travel to work", "travel to work"], ["make tea", "make tea"], ["take care of the dog", "take care of the dog"], ["turn off the alarm", "turn off the alarm"], ["go to the gym", "go to the gym"], ["pack my lunch", "pack my lunch"], ["get out of bed", "get out of bed"], ["cook dinner", "cook dinner"], ["get ready for a run", "get ready for a run"]], "pics": ["/img/lessons/my-day-my-way/go-to-bed.jpg", "/img/lessons/my-day-my-way/brush-my-hair.jpg", "/img/lessons/my-day-my-way/clean-up-the-kitchen.jpg", "/img/lessons/my-day-my-way/travel-to-work.jpg", "/img/lessons/my-day-my-way/make-tea.jpg", "/img/lessons/my-day-my-way/take-care-of-the-dog.jpg", "/img/lessons/my-day-my-way/turn-off-the-alarm.jpg", "/img/lessons/my-day-my-way/go-to-the-gym.jpg", "/img/lessons/my-day-my-way/pack-my-lunch.jpg", "/img/lessons/my-day-my-way/get-out-of-bed.jpg", "/img/lessons/my-day-my-way/cook-dinner.jpg", "/img/lessons/my-day-my-way/get-ready-for-a-run.jpg"], "pw": 0}, {"type": "match", "n": 2, "title": "Daily routine actions", "task": "Match the beginning of each phrase with the correct ending.", "pool": ["TV / Netflix / TikTok", "breakfast / lunch / dinner", "dressed", "for bed", "home", "house", "shopping", "shower / bath", "something to eat", "up", "work / school", "your teeth"], "items": [["wake", "up"], ["brush", "your teeth"], ["take a", "shower / bath"], ["get", "dressed"], ["eat", "breakfast / lunch / dinner"], ["leave the", "house"], ["start", "work / school"], ["cook", "something to eat"], ["watch", "TV / Netflix / TikTok"], ["travel / go", "home"], ["get ready", "for bed"], ["go", "shopping"]]}, {"type": "match", "n": 3, "title": "My routine", "task": "Match the sentence halves.", "pool": ["…after dinner, and then I can relax.", "…after getting dressed, not to ruin it.", "…at around 11 a.m. at work.", "…in the evening after work.", "…in the morning after waking up. I feel very energetic after that!", "…my breakfast. It's the most important meal!", "…put my pyjamas on and wash my face.", "…the kitchen after eating dinner."], "items": [["I usually have a coffee break…", "…at around 11 a.m. at work."], ["I brush my hair…", "…after getting dressed, not to ruin it."], ["I never skip…", "…my breakfast. It's the most important meal!"], ["I catch up with my friends…", "…in the evening after work."], ["I always clean up…", "…the kitchen after eating dinner."], ["I exercise…", "…in the morning after waking up. I feel very energetic after that!"], ["I finish my homework…", "…after dinner, and then I can relax."], ["I get ready for bed…", "…put my pyjamas on and wash my face."]]}, {"type": "explain", "html": "<h2><span class='num'>i</span>Present simple</h2>\n<p>Вживаємо, коли говоримо про <b>звички і розпорядок дня</b>: що ми робимо завжди, зазвичай, іноді або ніколи.</p>\n<table><tr><th></th><th>I / you / we / they</th><th>he / she / it</th></tr>\n<tr><td><b>+</b></td><td>I <b>work</b> at 9.</td><td>She <b>works</b> at 9.</td></tr>\n<tr><td><b>–</b></td><td>I <b>don't work</b> on Sundays.</td><td>She <b>doesn't work</b> on Sundays.</td></tr>\n<tr><td><b>?</b></td><td><b>Do</b> you <b>work</b> at home?</td><td><b>Does</b> she <b>work</b> at home?</td></tr></table>\n<p><b>he / she / it + -s, -es, -ies</b></p>\n<table><tr><th>Правило</th><th>Приклад</th></tr>\n<tr><td>більшість дієслів: + <b>-s</b></td><td>wake → wake<b>s</b>, drink → drink<b>s</b></td></tr>\n<tr><td>-sh, -ch, -ss, -x, -o: + <b>-es</b></td><td>brush → brush<b>es</b>, watch → watch<b>es</b>, go → go<b>es</b>, do → do<b>es</b></td></tr>\n<tr><td>приголосна + y: y → <b>-ies</b></td><td>study → stud<b>ies</b>, but play → play<b>s</b></td></tr>\n<tr><td>виняток</td><td>have → <b>has</b></td></tr></table>\n<p><b>Слова-підказки</b> (стоять перед дієсловом: <i>I <b>always</b> eat breakfast</i>)</p>\n<table><tr><th>Слово</th><th>Переклад</th></tr>\n<tr><td>always</td><td>завжди</td></tr><tr><td>usually</td><td>зазвичай</td></tr><tr><td>often</td><td>часто</td></tr>\n<tr><td>sometimes</td><td>іноді</td></tr><tr><td>seldom</td><td>рідко</td></tr><tr><td>never</td><td>ніколи</td></tr>\n<tr><td>every day · on Mondays · at weekends</td><td>щодня · по понеділках · на вихідних</td></tr></table>\n<p class='warn'>❗ She <s>work</s> at 9. ✗ → She <b>works</b> at 9. ✓</p>\n<p class='warn'>❗ She doesn't <s>works</s>. ✗ → She doesn't <b>work</b>. ✓ (після doesn't — без -s)</p>\n<p class='warn'>❗ Does he <s>goes</s>…? ✗ → Does he <b>go</b>…? ✓ (після does — без -s)</p>\n<p class='warn'>❗ I <s>usually am</s> late. ✗ → I <b>am usually</b> late. ✓ (з am / is / are слово-підказка стоїть після)</p>"}, {"type": "text", "n": 4, "title": "What do they do every day?", "task": "Look at the photos. Use the words in brackets to say what these people do or don't do every day.", "items": [{"img": "/img/lessons/my-day-my-way/photo-emily.jpg", "t": "Emily [always / drink] water in the morning.", "a": [["always drinks"]], "why": ["Emily = she → drink<u>s</u>; always стоїть перед дієсловом."]}, {"img": "/img/lessons/my-day-my-way/photo-jane.jpg", "t": "Jane [often / do] yoga on Mondays.", "a": [["often does"]], "why": ["Jane = she → do + <u>es</u> = does."]}, {"img": "/img/lessons/my-day-my-way/photo-mike.jpg", "t": "Mike [not / eat] lunch alone at work.", "a": [["does not eat"]], "why": ["Mike = he → <u>doesn't</u> + eat (без -s)."]}, {"img": "/img/lessons/my-day-my-way/photo-workout.jpg", "t": "They [usually / work out] together.", "a": [["usually work out"]], "why": ["They → дієслово без -s: <u>work out</u>."]}, {"img": "/img/lessons/my-day-my-way/photo-cooking.jpg", "t": "Mum [not / order] food. She [cook] it.", "a": [["does not order"], ["cooks"]], "why": ["Mum = she → <u>doesn't order</u>, але <u>cooks</u> (+ -s)."]}, {"img": "/img/lessons/my-day-my-way/photo-netflix.jpg", "t": "We [often / watch] Netflix before bed.", "a": [["often watch"]], "why": ["We → дієслово без -s: <u>watch</u>."]}]}, {"type": "text", "n": 5, "title": "Morning routine questions", "task": "Complete the questions with do or does and the verb in brackets.", "items": [{"t": "What time [do / does] you [wake up] in the morning?", "a": [["do"], ["wake up"]], "why": ["you → <u>Do</u> + дієслово без -s."]}, {"t": "[do / does] you [eat] breakfast?", "a": [["do"], ["eat"]], "why": ["you → <u>Do</u> + дієслово без -s."]}, {"t": "How [do / does] you [get] to school / work?", "a": [["do"], ["get"]], "why": ["you → <u>Do</u> + дієслово без -s."]}, {"t": "What [do / does] you usually [eat] for breakfast?", "a": [["do"], ["eat"]], "why": ["you → <u>Do</u> + дієслово без -s."]}, {"t": "[do / does] you [brush] your teeth after breakfast?", "a": [["do"], ["brush"]], "why": ["you → <u>Do</u> + дієслово без -s."]}, {"t": "What time [do / does] you [leave] the house for school / work?", "a": [["do"], ["leave"]], "why": ["you → <u>Do</u> + дієслово без -s."]}, {"t": "[do / does] you [scroll] through Instagram in the morning?", "a": [["do"], ["scroll"]], "why": ["you → <u>Do</u> + дієслово без -s."]}, {"t": "[do / does] you usually [exercise] in the morning?", "a": [["do"], ["exercise"]], "why": ["you → <u>Do</u> + дієслово без -s."]}, {"t": "[do / does] you [take] a shower in the morning or at night?", "a": [["do"], ["take"]], "why": ["you → <u>Do</u> + дієслово без -s."]}, {"t": "What [do / does] your mum usually [wear] to work?", "a": [["does"], ["wear"]], "why": ["your mum = she → <u>Does</u>, а дієслово без -s: wear."]}]}, {"type": "text", "n": 6, "title": "Present simple", "task": "Complete the sentences with the correct form of the verb in brackets.", "items": [{"t": "I usually [wake up] at 7 a.m. every weekday.", "a": [["wake up"]], "why": ["I → дієслово без -s: <u>wake up</u>."]}, {"t": "Before leaving my bed, I always [scroll] through Instagram.", "a": [["scroll"]], "why": ["I → <u>scroll</u> без -s."]}, {"t": "We never [get] out of bed before 8 on weekends.", "a": [["get"]], "why": ["We → <u>get</u> без -s."]}, {"t": "After breakfast, I [brush] my teeth and [take] a shower.", "a": [["brush"], ["take"]], "why": ["I → <u>brush</u>, <u>take</u> без -s."]}, {"t": "My brother never [skip] his morning workout. He [do] it in the living room.", "a": [["skips"], ["does"]], "why": ["my brother = he → skip<u>s</u>, do → <u>does</u>."]}, {"t": "Our parents [drink] coffee while they [check] their emails.", "a": [["drink"], ["check"]], "why": ["our parents = they → <u>drink</u>, <u>check</u> без -s."]}, {"t": "In the afternoon, I usually [attend] online meetings and [work] on my projects.", "a": [["attend"], ["work"]], "why": ["I → <u>attend</u>, <u>work</u> без -s."]}, {"t": "My friend usually [finish] work at 6 p.m. and then she [travel] home.", "a": [["finishes"], ["travels"]], "why": ["she → finish + <u>es</u> (-sh), travel + <u>s</u>."]}, {"t": "They usually [go] to the gym after work.", "a": [["go"]], "why": ["They → <u>go</u> без -es."]}, {"t": "After dinner, we sometimes [watch] Netflix or [play] video games.", "a": [["watch"], ["play"]], "why": ["We → <u>watch</u>, <u>play</u> без -s."]}, {"t": "She never [go] to bed without brushing her teeth.", "a": [["goes"]], "why": ["She → go + <u>es</u> = goes."]}, {"t": "Dan [take care] of his pet before he [get] ready for bed.", "a": [["takes care"], ["gets"]], "why": ["Dan = he → take<u>s</u> care, get<u>s</u>."]}]}];
+const show={"is not":"isn't","are not":"aren't","does not":"doesn't","do not":"don't","am not":"'m not"};
+function norm(s){
+  s=' '+s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:]/g,' ')+' ';
+  s=s.replace(/can't/g,'can not').replace(/cannot/g,'can not').replace(/shan't/g,'shall not').replace(/won't/g,'will not').replace(/n't/g,' not').replace(/'s /g,' is ').replace(/'m /g,' am ').replace(/'re /g,' are ');
+  s=s.replace(/'ll /g,' will ').replace(/'ve /g,' have ').replace(/'m /g,' am ').replace(/'re /g,' are ');
+  return s.replace(/\s+/g,' ').trim();
+}
+const pretty=a=>{for(const k in show)a=a.replace(k,show[k]);return a;};
+const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+const wrap=document.getElementById('secs'); const checks=[];
+SECS.forEach((sec,si)=>{
+  const card=mk('div','card'+(sec.type==='explain'?' explain':''));
+  if(sec.type==='explain'){card.innerHTML=sec.html;wrap.append(card);return;}
+  const h=mk('h2');h.append(mk('span','num',String(sec.n)),sec.title);const sc=mk('span','secscore');h.append(sc);card.append(h);
+  card.append(mk('p','task',sec.task));
+  if(sec.bank){const b=mk('div','bank');sec.bank.forEach(w=>b.append(mk('span','',w)));card.append(b);}
+  const ol=mk('ol');card.append(ol);wrap.append(card);
+  const fns=[];
+  sec.items.forEach(it=>{
+    const li=mk('li','q');ol.append(li);const fix=mk('div','fix');const _iw=Array.isArray(it)?(sec.whys||[])[sec.items.indexOf(it)]:it.why;li._why=(_iw&&_iw.length)?_iw:((sec.why&&sec.why.length)?sec.why:null);
+    if(sec.type==='match'){
+      li.append(mk('span','word',it[0]));const s=mk('select');s.append(new Option('— вибери —',''));
+      sec.pool.forEach(p=>s.append(new Option(p,p)));li.append(s,fix);
+      fns.push(()=>{const ok=s.value===it[1];s.disabled=true;fix.textContent=ok?'':'✗ Правильно: '+it[1];return [li,ok];});
+      li._reset=()=>{s.value='';s.disabled=false;};
+    } else if(sec.type==='choice'){
+      const parts=it.t.split('___');let pick=-1;li.append(parts[0]);
+      const o=mk('span','opts');it.o.forEach((w,k)=>{const b=mk('button','opt',w);b.type='button';b.onclick=()=>{if(li.dataset.done)return;pick=k;o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};o.append(b);});
+      li.append(o,parts[1]||'',fix);
+      fns.push(()=>{const ok=pick===it.c;o.querySelectorAll('.opt').forEach((b,k)=>{b.classList.remove('sel');if(k===it.c)b.classList.add('right');else if(k===pick)b.classList.add('wrong');});fix.textContent=ok?'':'✗ Правильно: '+it.o[it.c];return [li,ok];});
+      li._reset=()=>{pick=-1;o.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel','right','wrong'));};
+    } else {
+      if(it.img){const im=mk('img','qimg');im.src=it.img;im.alt='';li.append(im);li.classList.add('has-img');}const segs=it.t.split(/\[([^\]]+)\]/);const ins=[];
+      segs.forEach((s,k)=>{if(k%2===0){li.append(s);}else{const inp=mk('input');inp.type='text';inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');ins.push(inp);li.append(inp,' ',mk('span','hint','('+s+')'));}});
+      li.append(fix);
+      fns.push(()=>{let all=true;const corr=[];ins.forEach((inp,k)=>{const acc=it.a[k];const ok=acc.includes(norm(inp.value));inp.readOnly=true;inp.classList.add(ok?'ok1':'bad1');if(!ok)all=false;corr.push(acc.map(pretty).filter((v,j,a)=>a.indexOf(v)===j).join(' / '));});
+        fix.textContent=all?'':'✗ Правильно: '+corr.join('  …  ');return [li,all];});
+      li._reset=()=>{ins.forEach(i=>{i.value='';i.readOnly=false;i.classList.remove('ok1','bad1');});};
+    }
+  });
+  checks.push({fns,sc,n:sec.items.length,ol});
+});
+const WHY_LANG='uk';
+function showWhy(li){const fix=li.querySelector('.fix');const ans=fix.textContent.replace(/^✗ Правильно:\s*/,'');fix.textContent='';
+  const box=mk('div','why');box.append(mk('div','why-ans',(WHY_LANG==='en'?'Correct answer: ':'Правильна відповідь: ')+ans));
+  const ul=mk('ul');li._why.forEach(h=>{const x=mk('li');x.innerHTML=h;ul.append(x);});box.append(ul);fix.append(box);}
+const $=id=>document.getElementById(id);
+$('check').onclick=()=>{let t=0,m=0;checks.forEach(c=>{let s=0;c.fns.forEach(f=>{const [li,ok]=f();li.dataset.done='1';li.classList.add(ok?'ok':'bad');const _empty=!ok&&![...li.querySelectorAll('input')].some(i=>i.value.trim())&&![...li.querySelectorAll('select')].some(x=>x.value)&&!li.querySelector('.opt.wrong');if(_empty){const fx=li.querySelector('.fix');fx.textContent=(WHY_LANG==='en'?'No answer. Try again!':'Немає відповіді. Спробуй ще раз!');fx.classList.add('empty');li.querySelectorAll('.opt.right').forEach(x=>x.classList.remove('right'));}else if(!ok&&li._why)showWhy(li);if(ok)s++;});c.sc.textContent=s+' / '+c.n;t+=s;m+=c.n;});
+  $('check').disabled=true;$('result').style.display='block';$('score').textContent=t+' / '+m;$('result').scrollIntoView({behavior:'smooth'});};
+$('again').onclick=()=>{document.querySelectorAll('li.q').forEach(li=>{li.classList.remove('ok','bad');delete li.dataset.done;li.querySelector('.fix').textContent='';li.querySelector('.fix').classList.remove('empty');li._reset&&li._reset();});
+  checks.forEach(c=>c.sc.textContent='');$('check').disabled=false;$('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'});};
+</script>
+<!-- site-dnd --><script src="/dnd.js"></script><!-- /site-dnd -->
+
+<!-- site-footer --><footer class="site-footer" id="contacts"><div class="fwrap"><div class="fcol fabout"><div class="fbrand">Your Digital Workbook</div><p>Liliia Labiak · English teacher.<br>Exercises for the lessons we do together.</p></div><div class="fcol"><h4>Contact</h4><a href="mailto:lilia.labiak17012002@gmail.com">lilia.labiak17012002@gmail.com</a><a href="tel:+380989960039">+380 98 996 00 39</a><a href="https://t.me/Lilia_labiak">Telegram: @Lilia_labiak</a></div><div class="fcol"><h4>Info</h4><a href="/terms">Terms &amp; Conditions</a></div></div><div class="fbottom"><span>© 2026 Liliia Labiak</span><span>English practice · A1–C1</span></div></footer><!-- /site-footer -->
+</body></html>
